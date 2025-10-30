@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .exam-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .question-block {
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .question-text {
+        font-weight: bold;
+        margin-bottom: 10px;
+        word-wrap: break-word;
+    }
+    .question-image {
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 10px;
+    }
+    .answer-option {
+        margin-bottom: 5px;
+    }
+    .submit-button {
+        background-color: #4DA6A6FF;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    .submit-button:hover {
+        background-color: #3f8787;
+    }
+</style>
+
+<div class="exam-container">
+    <h2>Билет № {{ ticket.number }}</h2>
+    <form method="post" action="{% url 'result' %}">
+        {% csrf_token %}
+        <input type="hidden" name="ticket_number" value="{{ ticket.number }}">
+
+        {% for question in questions %}
+            <div class="question-block">
+                <p class="question-text">{{ question.text }}</p>
+                {% if question.image %}
+                    <img src="{{ question.image.url }}" alt="Question Image" class="question-image">
+                {% endif %}
+                <div>
+                    {% for answer in question.answers.all %}
+                        <div class="answer-option">
+                            <label>
+                                <input type="radio" name="question_{{ question.id }}" value="{{ answer.id }}">
+                                {{ answer.text }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="submit-button">Закончить</button>
+    </form>
+</div>
+{% endblock %}

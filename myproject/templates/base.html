@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Безопасные дороги{% endblock %}</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Минимальная высота - высота окна */
+            margin: 0; /* Убираем отступы */
+        }
+        .content {
+            flex: 1; /* Позволяет контенту занимать оставшееся пространство */
+        }
+        footer {
+            background-color: #333; /* Черный фон футера */
+            color: white; /* Белый текст */
+            text-align: center; /* Центрируем текст футера */
+            padding: 20px; /* Отступы футера */
+        }
+    </style>
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <div class="content">
+        {% block content %} {% endblock %}
+    </div>
+
+    {% include 'footer.html' %}
+</body>
+</html>

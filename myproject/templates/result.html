@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .result-container {
+        max-width: 600px; /* Максимальная ширина плашки */
+        margin: 50px auto; /* Центрирование плашки */
+        padding: 20px; /* Внутренние отступы */
+        background-color: #fff; /* Цвет фона плашки */
+        border-radius: 10px; /* Закругленные углы */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Тень для эффекта глубины */
+        text-align: center; /* Центрирование текста внутри плашки */
+    }
+
+    .result-title {
+        font-size: 32px; /* Размер шрифта для заголовка */
+        margin-bottom: 10px; /* Отступ снизу */
+    }
+
+    .ticket-number {
+        font-size: 20px; /* Размер шрифта для номера билета */
+        margin-bottom: 20px; /* Отступ снизу */
+    }
+
+    .status {
+        font-size: 48px; /* Размер шрифта для статуса (Потрачено или Экзамен сдан) */
+        color: red; /* Цвет по умолчанию для статуса */
+        margin-bottom: 20px; /* Отступ снизу */
+    }
+
+    .status.success {
+        color: green; /* Цвет для успешного статуса */
+    }
+
+    .back-button, .profile-button {
+        padding: 10px 20px; /* Внутренние отступы для кнопок */
+        background-color: #66b3b3; /* Цвет кнопки (нежный морской волны) */
+        color: white; /* Цвет текста кнопки */
+        border: none; /* Убираем границу */
+        border-radius: 5px; /* Закругленные углы кнопки */
+        cursor: pointer; /* Курсор при наведении */
+        font-size: 16px; /* Размер шрифта для кнопок */
+        margin-top: 20px; /* Отступ сверху для кнопок */
+    }
+
+    .back-button:hover, .profile-button:hover {
+        background-color: #4da6a6; /* Цвет кнопки при наведении (темнее) */
+    }
+</style>
+
+<div class="result-container">
+    <h1 class="result-title">Результаты экзамена</h1>
+    <h2 class="ticket-number" style="font-size: 30px;">по билету №: {{ ticket.number }}</h2>
+
+    {% if correct_answers_count >= questions_count|add:"-2" %}
+        <h2 class="status success">Экзамен сдан</h2>
+    {% else %}
+        <h2 class="status">Потрачено</h2>
+    {% endif %}
+
+    <p>Пройдено {{ correct_answers_count }}/{{ questions_count }}</p>
+
+    <a href="{% url 'home' %}">
+        <button class="back-button">Вернуться на главную</button>
+    </a>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">
+            <button class="profile-button">Перейти в личный кабинет</button>
+        </a>
+    {% endif %}
+</div>
+{% endblock %}

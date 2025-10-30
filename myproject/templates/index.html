@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+    <style>
+        .button {
+            text-decoration: none;
+            font-size: 20px;
+            border-radius: 9px;
+            background: #4da6a6; /* Цвет фона кнопки */
+            padding: 15px 25px;
+            width: 95px;
+            margin-bottom: 20px;
+            display: block;
+            color: white; /* Цвет текста */
+            transition: background-color 0.3s; /* Плавный переход цвета фона */
+        }
+
+        .button:hover {
+            background-color: #3f8787; /* Цвет фона при наведении */
+        }
+    </style>
+
+    {% if request.user.is_authenticated %}
+        <h1 style="padding-left: 40px">Привет, {{ user.username }}</h1>
+    {% else %}
+        <h1 style="padding-left: 40px">Здесь можно будет пройти тесты категории AB</h1>
+    {% endif %}
+
+    <h2 style="padding-left: 40px">Начать экзамен по билетам:</h2>
+    <ul>
+        {% for ticket in tickets %}
+            <li style="list-style-type: none">
+                <a class="button" href="{% url 'exam' ticket.number %}">Билет №: {{ ticket.number }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    body {
+        background-color: #f8f8f8; /* Цвет фона страницы */
+    }
+
+    .registration-form {
+        max-width: 400px; /* Максимальная ширина формы */
+        margin: 50px auto; /* Центрирование формы */
+        padding: 20px; /* Внутренние отступы */
+        background-color: #fff; /* Цвет фона формы */
+        border-radius: 10px; /* Закругленные углы */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Тень для эффекта глубины */
+    }
+
+    .registration-form h2 {
+        text-align: center; /* Центрирование заголовка */
+        margin-bottom: 20px; /* Отступ снизу */
+        font-size: 24px; /* Размер шрифта заголовка */
+        color: #333; /* Цвет текста заголовка */
+    }
+
+    .registration-form form {
+        display: flex;
+        flex-direction: column; /* Вертикальное расположение элементов */
+    }
+
+    .field-container {
+        margin-bottom: 15px; /* Отступ между полями */
+    }
+
+    .field-container label {
+        display: block; /* Метка над полем ввода */
+        margin-bottom: 5px; /* Отступ между меткой и полем ввода */
+        font-weight: bold; /* Жирный текст метки */
+        color: #555; /* Цвет текста метки */
+    }
+
+    .registration-form input[type="text"],
+    .registration-form input[type="email"],
+    .registration-form input[type="password"] {
+        width: 100%; /* Ширина полей ввода на всю ширину контейнера */
+        padding: 10px; /* Внутренние отступы */
+        border: 1px solid #ccc; /* Цвет границы */
+        border-radius: 5px; /* Закругленные углы */
+        font-size: 14px; /* Размер шрифта для полей ввода */
+    }
+
+    .registration-form button {
+        padding: 10px; /* Внутренние отступы для кнопки */
+        background-color: #66b3b3; /* Цвет кнопки (нежный морской волны) */
+        color: white; /* Цвет текста кнопки */
+        border: none; /* Убираем границу */
+        border-radius: 5px; /* Закругленные углы кнопки */
+        cursor: pointer; /* Курсор при наведении */
+        font-size: 16px; /* Размер шрифта для кнопки */
+    }
+
+    .registration-form button:hover {
+        background-color: #4da6a6; /* Цвет кнопки при наведении (темнее) */
+    }
+</style>
+
+<div class="registration-form">
+    <h2>Регистрация</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="field-container">
+            <label for="{{ form.username.id_for_label }}">Имя пользователя:</label>
+            {{ form.username }} <!-- Поле ввода имени пользователя -->
+            {{ form.username.errors }} <!-- Ошибки валидации -->
+        </div>
+
+        <div class="field-container">
+            <label for="{{ form.email.id_for_label }}">Адрес электронной почты:</label>
+            {{ form.email }} <!-- Поле ввода электронной почты -->
+            {{ form.email.errors }} <!-- Ошибки валидации -->
+        </div>
+
+        <div class="field-container">
+            <label for="{{ form.password1.id_for_label }}">Пароль:</label>
+            {{ form.password1 }} <!-- Поле для ввода пароля -->
+            {{ form.password1.errors }} <!-- Ошибки валидации -->
+        </div>
+
+        <div class="field-container">
+            <label for="{{ form.password2.id_for_label }}">Подтверждение пароля:</label>
+            {{ form.password2 }} <!-- Поле для подтверждения пароля -->
+            {{ form.password2.errors }} <!-- Ошибки валидации -->
+        </div>
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+</div>
+{% endblock %}

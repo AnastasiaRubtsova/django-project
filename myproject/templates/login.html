@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    body {
+        background-color: #f8f8f8; /* Цвет фона страницы */
+    }
+
+    .login-form {
+        max-width: 400px; /* Максимальная ширина формы */
+        margin: 50px auto; /* Центрирование формы */
+        padding: 20px; /* Внутренние отступы */
+        background-color: #fff; /* Цвет фона формы */
+        border-radius: 10px; /* Закругленные углы */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Тень для эффекта глубины */
+    }
+
+    .login-form h2 {
+        text-align: center; /* Центрирование заголовка */
+        margin-bottom: 15px; /* Отступ снизу */
+        font-size: 24px; /* Размер шрифта заголовка */
+    }
+
+    .login-form form {
+        display: flex;
+        flex-direction: column; /* Вертикальное расположение элементов */
+    }
+
+    .field-container {
+        margin-bottom: 5px; /* Уменьшен отступ между полями */
+        padding: 10px; /* Внутренние отступы для плашки поля */
+        background-color: #f1f1f1; /* Цвет фона плашки поля */
+        border-radius: 5px; /* Закругленные углы плашки поля */
+    }
+
+    .login-form input[type="text"],
+    .login-form input[type="email"],
+    .login-form input[type="password"] {
+        width: 100%; /* Ширина полей ввода на всю ширину плашки */
+        padding: 8px; /* Внутренние отступы */
+        border: 1px solid #ccc; /* Цвет границы */
+        border-radius: 5px; /* Закругленные углы */
+        font-size: 14px; /* Размер шрифта для полей ввода */
+    }
+
+    .login-form button {
+        padding: 10px; /* Внутренние отступы для кнопки */
+        background-color: #66b3b3; /* Цвет кнопки (нежный морской волны) */
+        color: white; /* Цвет текста кнопки */
+        border: none; /* Убираем границу */
+        border-radius: 5px; /* Закругленные углы кнопки */
+        cursor: pointer; /* Курсор при наведении */
+        font-size: 16px; /* Размер шрифта для кнопки */
+    }
+
+    .login-form button:hover {
+        background-color: #4da6a6; /* Цвет кнопки при наведении (темнее) */
+    }
+</style>
+
+<div class="login-form">
+    <h2>Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="field-container">
+            {{ form.username.label_tag }} <!-- Метка для поля -->
+            {{ form.username }} <!-- Поле ввода -->
+        </div>
+
+        <div class="field-container">
+            {{ form.password.label_tag }} <!-- Метка для поля -->
+            {{ form.password }} <!-- Поле ввода -->
+        </div>
+
+        <button type="submit">Войти</button>
+    </form>
+</div>
+{% endblock %}

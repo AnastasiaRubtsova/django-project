@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .profile-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+    .profile-box {
+        width: 30%;
+        border: 1px solid #ddd;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .profile-box h2 {
+        margin-top: 0;
+    }
+    .big-percentage {
+        font-size: 60px;
+        color: gold;
+        font-weight: bold;
+    }
+</style>
+
+<h1>Профиль</h1>
+<div class="profile-container">
+    <div class="profile-box">
+        <h2>{{ user.username }}</h2>
+        {% if user.avatar %}
+            <img src="{{ user.avatar.url }}" style="width:150px;">
+        {% else %}
+            <p>Нет аватара</p>
+        {% endif %}
+
+        <p>{{ user.email }}</p>
+
+        <h3 style="font-size: 16px;">Сменить аватар:</h3>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ avatar_form.as_p }}
+
+            <div style="margin-top: 10px;">
+                <button type="submit" style="margin-left: 10px;">Сохранить</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="profile-box">
+        <h2>Статистика тестов</h2>
+        <div class="big-percentage">
+            {{ average_score|floatformat:0 }}%
+        </div>
+
+        <p style="font-size: 18px;">{{ passed_tests }} из {{ total_tests }} решенных</p>
+    </div>
+
+    <div class="profile-box">
+        <h2>Последние 10 тестов:</h2>
+        <ul>
+            {% for result in test_results %}
+                <li>
+                    Билет {{ result.ticket.number }} -
+                    {{ result.correct_answers_count }} из {{ result.questions_count }}
+                    ({{ result.score_percentage|floatformat:0 }}%) -
+                    {{ result.date_taken|date:"d.m.Y H:i" }}
+                </li>
+            {% empty %}
+                <li>Вы еще не проходили тесты.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
